@@ -1,6 +1,6 @@
 # Deck Control Firmware
 
-This firmware runs in a STM32C011 used for identification and control of the Crazyflie examption decks.
+This firmware runs in a STM32C011 used for identification and control of the Crazyflie expansion decks.
 It replaces the One Wire memory currently used for identification purpose.
 This firmware implements a special enumeration algorithm that allows to connect as many deck-control chip as needed on the same I2C bus.
 
