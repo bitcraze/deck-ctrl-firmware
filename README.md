@@ -126,6 +126,9 @@ From the deck firmware's perspective, the discovery process involves:
 - ARM GCC toolchain (`gcc-arm-none-eabi`)
 - STM32CubeProgrammer (for flashing) or alternative tools like `probe-rs`/`pyocd`
 
+Optional:
+- [cfcli](https://github.com/evoggy/cfcli)
+
 ### Building
 
 The project uses CMake presets for different build configurations:
@@ -142,12 +145,20 @@ cmake --build build/Release
 
 ### Flashing
 
-Using STM32CubeProgrammer:
+#### Using cfcli
+
+```bash
+cfcli bootload flash --bin build/Release/deck-control-firmware.bin --targets=deckctrl-fw
+```
+
+#### Using STM32CubeProgrammer
+
 ```bash
 STM32_Programmer_CLI --connect port=swd --download build/Debug/deck-control-firmware.elf -hardRst -rst
 ```
 
-Alternative flashing tools:
+#### Alternative flashing tools
+
 ```bash
 # Using probe-rs
 probe-rs download --chip stm32c011f6ux build/Debug/deck-control-firmware.elf
@@ -179,12 +190,23 @@ A blank chip boots straight into the system bootloader (empty flash check), so i
 
 ### Deck configuration
 
-The configuration can be written using the [cfcli](https://github.com/evoggy/cfcli) tool. Flash a configuration via SWD:
+The configuration can be written using the cfcli tool. 
+
+#### Flash a configuration via SWD
 
 ```bash
 cfcli util deck-ctrl binflash configs/bottom_config.yaml
 # or
 cfcli util deck-ctrl binflash configs/top_config.yaml
+```
+
+#### Flash via Crazyflie
+
+```bash
+# Generate config binary
+$ cfcli util deck-ctrl bingen <deck-config>.yaml -o deckctrl-cfg.bin
+# Flash config binary
+$ cfcli bootload flash --bin=deckctrl-cfg.bin --targets=deckctrl-cfg
 ```
 
 ### VS Code Integration
