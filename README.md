@@ -121,7 +121,8 @@ From the deck firmware's perspective, the discovery process involves:
 
 ### Prerequisites
 
-- CMake 3.15+
+- CMake 3.22+
+- Ninja (`ninja-build`)
 - ARM GCC toolchain (`gcc-arm-none-eabi`)
 - STM32CubeProgrammer (for flashing) or alternative tools like `probe-rs`/`pyocd`
 
